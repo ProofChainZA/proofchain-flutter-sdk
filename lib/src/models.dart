@@ -17446,6 +17446,796 @@ class FanpassLeaderboardOptions implements JsonModel {
       };
 }
 
+/// A fan's zone within their current league for the month.
+///
+/// Uses `String`; TypeScript-only constraints are not validated.
+typedef LeagueZone = String;
+
+/// Movement relative to the prior month's league assignment.
+///
+/// Uses `String`; TypeScript-only constraints are not validated.
+typedef LeagueMovement = String;
+
+/// One rung (badge) of a FanScore tier ladder.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreTier implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _key;
+
+  /// Stable badge id: lowercase letters, digits, `_` and `-`, starting with
+  /// a letter or digit, at most 64 characters; unique within the ladder.
+  /// Always present on read; drive badge visuals from this, not from `name`.
+  String get key => _key as String;
+  final String? _name;
+  String get name => _name as String;
+  final num? _order;
+
+  /// 0-based position in the ladder, ascending.
+  num get order => _order as num;
+  final num? _cutoff;
+
+  /// Absolute score (band mode) or percentile 0..100 (percentile mode).
+  num get cutoff => _cutoff as num;
+  final String? _color;
+  String? get color => _color;
+  final Map<String, Object?>? _metadata;
+
+  /// Free-form display metadata (e.g. colors, i18n keys). Public.
+  Map<String, Object?>? get metadata => _metadata;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreTier(
+      {required String key,
+      required String name,
+      required num order,
+      required num cutoff,
+      String? color,
+      Map<String, Object?>? metadata})
+      : _key = key,
+        _name = name,
+        _order = order,
+        _cutoff = cutoff,
+        _color = color,
+        _metadata = metadata,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreTier.fromJson(JsonMap json)
+      : _key = json["key"] == null ? null : json["key"] as String,
+        _name = json["name"] == null ? null : json["name"] as String,
+        _order = json["order"] == null ? null : json["order"] as num,
+        _cutoff = json["cutoff"] == null ? null : json["cutoff"] as num,
+        _color = json["color"] == null ? null : json["color"] as String,
+        _metadata =
+            json["metadata"] == null ? null : asJsonMap(json["metadata"]),
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "key": jsonValue(_key),
+        "name": jsonValue(_name),
+        "order": jsonValue(_order),
+        "cutoff": jsonValue(_cutoff),
+        if (_color != null) "color": jsonValue(_color),
+        if (_metadata != null) "metadata": jsonValue(_metadata),
+      };
+}
+
+/// A FanScore tier ladder (global or scoped to one cohort).
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreTierSet implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _id;
+  String get id => _id as String;
+  final String? _tenant_id;
+  String get tenant_id => _tenant_id as String;
+  final String? _scope;
+  String get scope => _scope as String;
+  final String? _cohort_id;
+  String? get cohort_id => _cohort_id;
+  final String? _mode;
+  String get mode => _mode as String;
+  final String? _name;
+  String? get name => _name;
+  final List<FanScoreTier>? _tiers;
+  List<FanScoreTier> get tiers => _tiers as List<FanScoreTier>;
+  final bool? _is_active;
+  bool get is_active => _is_active as bool;
+  final Map<String, num>? _computed_cutoffs;
+
+  /// Percentile mode only: absolute score cutoff per tier, keyed by the
+  /// tier's `order` as a string.
+  Map<String, num>? get computed_cutoffs => _computed_cutoffs;
+  final String? _cutoffs_refreshed_at;
+  String? get cutoffs_refreshed_at => _cutoffs_refreshed_at;
+  final String? _created_at;
+  String get created_at => _created_at as String;
+  final String? _updated_at;
+  String get updated_at => _updated_at as String;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreTierSet(
+      {required String id,
+      required String tenant_id,
+      required String scope,
+      required String? cohort_id,
+      required String mode,
+      required String? name,
+      required List<FanScoreTier> tiers,
+      required bool is_active,
+      required Map<String, num>? computed_cutoffs,
+      required String? cutoffs_refreshed_at,
+      required String created_at,
+      required String updated_at})
+      : _id = id,
+        _tenant_id = tenant_id,
+        _scope = scope,
+        _cohort_id = cohort_id,
+        _mode = mode,
+        _name = name,
+        _tiers = tiers,
+        _is_active = is_active,
+        _computed_cutoffs = computed_cutoffs,
+        _cutoffs_refreshed_at = cutoffs_refreshed_at,
+        _created_at = created_at,
+        _updated_at = updated_at,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreTierSet.fromJson(JsonMap json)
+      : _id = json["id"] == null ? null : json["id"] as String,
+        _tenant_id =
+            json["tenant_id"] == null ? null : json["tenant_id"] as String,
+        _scope = json["scope"] == null ? null : json["scope"] as String,
+        _cohort_id =
+            json["cohort_id"] == null ? null : json["cohort_id"] as String,
+        _mode = json["mode"] == null ? null : json["mode"] as String,
+        _name = json["name"] == null ? null : json["name"] as String,
+        _tiers = json["tiers"] == null
+            ? null
+            : (json["tiers"] as List<Object?>)
+                .map((item) => FanScoreTier.fromJson(asJsonMap(item)))
+                .toList(growable: false),
+        _is_active =
+            json["is_active"] == null ? null : json["is_active"] as bool,
+        _computed_cutoffs = json["computed_cutoffs"] == null
+            ? null
+            : asJsonMap(json["computed_cutoffs"])
+                .map((key, value) => MapEntry(key, value as num)),
+        _cutoffs_refreshed_at = json["cutoffs_refreshed_at"] == null
+            ? null
+            : json["cutoffs_refreshed_at"] as String,
+        _created_at =
+            json["created_at"] == null ? null : json["created_at"] as String,
+        _updated_at =
+            json["updated_at"] == null ? null : json["updated_at"] as String,
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "id": jsonValue(_id),
+        "tenant_id": jsonValue(_tenant_id),
+        "scope": jsonValue(_scope),
+        "cohort_id": jsonValue(_cohort_id),
+        "mode": jsonValue(_mode),
+        "name": jsonValue(_name),
+        "tiers": jsonValue(_tiers),
+        "is_active": jsonValue(_is_active),
+        "computed_cutoffs": jsonValue(_computed_cutoffs),
+        "cutoffs_refreshed_at": jsonValue(_cutoffs_refreshed_at),
+        "created_at": jsonValue(_created_at),
+        "updated_at": jsonValue(_updated_at),
+      };
+}
+
+/// The badge after the fan's current one in a ladder.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreNextTier implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _key;
+  String get key => _key as String;
+  final String? _name;
+  String get name => _name as String;
+  final num? _order;
+  num get order => _order as num;
+  final String? _color;
+  String? get color => _color;
+  final Map<String, Object?>? _metadata;
+  Map<String, Object?>? get metadata => _metadata;
+  final num? _min_score;
+
+  /// Absolute score where this badge starts; `null` if percentile cutoffs
+  /// have not been computed yet.
+  num? get min_score => _min_score;
+  final num? _points_needed;
+
+  /// `max(0, min_score - score)`; `null` when `min_score` or the fan's
+  /// score is `null`.
+  num? get points_needed => _points_needed;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreNextTier(
+      {required String key,
+      required String name,
+      required num order,
+      required String? color,
+      required Map<String, Object?>? metadata,
+      required num? min_score,
+      required num? points_needed})
+      : _key = key,
+        _name = name,
+        _order = order,
+        _color = color,
+        _metadata = metadata,
+        _min_score = min_score,
+        _points_needed = points_needed,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreNextTier.fromJson(JsonMap json)
+      : _key = json["key"] == null ? null : json["key"] as String,
+        _name = json["name"] == null ? null : json["name"] as String,
+        _order = json["order"] == null ? null : json["order"] as num,
+        _color = json["color"] == null ? null : json["color"] as String,
+        _metadata =
+            json["metadata"] == null ? null : asJsonMap(json["metadata"]),
+        _min_score =
+            json["min_score"] == null ? null : json["min_score"] as num,
+        _points_needed =
+            json["points_needed"] == null ? null : json["points_needed"] as num,
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "key": jsonValue(_key),
+        "name": jsonValue(_name),
+        "order": jsonValue(_order),
+        "color": jsonValue(_color),
+        "metadata": jsonValue(_metadata),
+        "min_score": jsonValue(_min_score),
+        "points_needed": jsonValue(_points_needed),
+      };
+}
+
+/// One rung of a ladder expressed as an absolute score band.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreLadderStep implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _key;
+  String get key => _key as String;
+  final String? _name;
+  String get name => _name as String;
+  final num? _order;
+  num get order => _order as num;
+  final String? _color;
+  String? get color => _color;
+  final Map<String, Object?>? _metadata;
+  Map<String, Object?>? get metadata => _metadata;
+  final num? _min_score;
+  num? get min_score => _min_score;
+  final num? _max_score;
+
+  /// Next rung's `min_score` (exclusive); `null` for the top rung.
+  num? get max_score => _max_score;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreLadderStep(
+      {required String key,
+      required String name,
+      required num order,
+      required String? color,
+      required Map<String, Object?>? metadata,
+      required num? min_score,
+      required num? max_score})
+      : _key = key,
+        _name = name,
+        _order = order,
+        _color = color,
+        _metadata = metadata,
+        _min_score = min_score,
+        _max_score = max_score,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreLadderStep.fromJson(JsonMap json)
+      : _key = json["key"] == null ? null : json["key"] as String,
+        _name = json["name"] == null ? null : json["name"] as String,
+        _order = json["order"] == null ? null : json["order"] as num,
+        _color = json["color"] == null ? null : json["color"] as String,
+        _metadata =
+            json["metadata"] == null ? null : asJsonMap(json["metadata"]),
+        _min_score =
+            json["min_score"] == null ? null : json["min_score"] as num,
+        _max_score =
+            json["max_score"] == null ? null : json["max_score"] as num,
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "key": jsonValue(_key),
+        "name": jsonValue(_name),
+        "order": jsonValue(_order),
+        "color": jsonValue(_color),
+        "metadata": jsonValue(_metadata),
+        "min_score": jsonValue(_min_score),
+        "max_score": jsonValue(_max_score),
+      };
+}
+
+/// The fan's standing on one tier ladder.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreTierStanding implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _tier_set_id;
+  String get tier_set_id => _tier_set_id as String;
+  final String? _tier_set_name;
+  String? get tier_set_name => _tier_set_name;
+  final String? _scope;
+  String get scope => _scope as String;
+  final String? _cohort_id;
+  String? get cohort_id => _cohort_id;
+  final String? _cohort_name;
+  String? get cohort_name => _cohort_name;
+  final String? _mode;
+  String get mode => _mode as String;
+  final String? _key;
+
+  /// Current badge key; `null` when below the lowest badge.
+  String? get key => _key;
+  final String? _name;
+  String? get name => _name;
+  final num? _order;
+  num? get order => _order;
+  final String? _color;
+  String? get color => _color;
+  final Map<String, Object?>? _metadata;
+
+  /// Current badge metadata.
+  Map<String, Object?>? get metadata => _metadata;
+  final num? _cutoff;
+
+  /// Absolute score where the current badge starts (also for percentile
+  /// ladders); `null` when unresolvable.
+  num? get cutoff => _cutoff;
+  final num? _score;
+  num? get score => _score;
+  final bool? _materialized;
+  bool get materialized => _materialized as bool;
+  final String? _updated_at;
+  String? get updated_at => _updated_at;
+  final FanScoreNextTier? _next;
+
+  /// Next badge; `null` when the fan holds the top badge.
+  FanScoreNextTier? get next => _next;
+  final num? _progress;
+
+  /// 0..1 progress from the current badge start (0 if below the lowest
+  /// badge) to `next.min_score`; `null` at the top badge or when unresolvable.
+  num? get progress => _progress;
+  final List<FanScoreLadderStep>? _ladder;
+
+  /// Full ladder, ascending, as absolute score bands.
+  List<FanScoreLadderStep> get ladder => _ladder as List<FanScoreLadderStep>;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreTierStanding(
+      {required String tier_set_id,
+      required String? tier_set_name,
+      required String scope,
+      required String? cohort_id,
+      required String? cohort_name,
+      required String mode,
+      required String? key,
+      required String? name,
+      required num? order,
+      required String? color,
+      required Map<String, Object?>? metadata,
+      required num? cutoff,
+      required num? score,
+      required bool materialized,
+      required String? updated_at,
+      required FanScoreNextTier? next,
+      required num? progress,
+      required List<FanScoreLadderStep> ladder})
+      : _tier_set_id = tier_set_id,
+        _tier_set_name = tier_set_name,
+        _scope = scope,
+        _cohort_id = cohort_id,
+        _cohort_name = cohort_name,
+        _mode = mode,
+        _key = key,
+        _name = name,
+        _order = order,
+        _color = color,
+        _metadata = metadata,
+        _cutoff = cutoff,
+        _score = score,
+        _materialized = materialized,
+        _updated_at = updated_at,
+        _next = next,
+        _progress = progress,
+        _ladder = ladder,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreTierStanding.fromJson(JsonMap json)
+      : _tier_set_id =
+            json["tier_set_id"] == null ? null : json["tier_set_id"] as String,
+        _tier_set_name = json["tier_set_name"] == null
+            ? null
+            : json["tier_set_name"] as String,
+        _scope = json["scope"] == null ? null : json["scope"] as String,
+        _cohort_id =
+            json["cohort_id"] == null ? null : json["cohort_id"] as String,
+        _cohort_name =
+            json["cohort_name"] == null ? null : json["cohort_name"] as String,
+        _mode = json["mode"] == null ? null : json["mode"] as String,
+        _key = json["key"] == null ? null : json["key"] as String,
+        _name = json["name"] == null ? null : json["name"] as String,
+        _order = json["order"] == null ? null : json["order"] as num,
+        _color = json["color"] == null ? null : json["color"] as String,
+        _metadata =
+            json["metadata"] == null ? null : asJsonMap(json["metadata"]),
+        _cutoff = json["cutoff"] == null ? null : json["cutoff"] as num,
+        _score = json["score"] == null ? null : json["score"] as num,
+        _materialized =
+            json["materialized"] == null ? null : json["materialized"] as bool,
+        _updated_at =
+            json["updated_at"] == null ? null : json["updated_at"] as String,
+        _next = json["next"] == null
+            ? null
+            : FanScoreNextTier.fromJson(asJsonMap(json["next"])),
+        _progress = json["progress"] == null ? null : json["progress"] as num,
+        _ladder = json["ladder"] == null
+            ? null
+            : (json["ladder"] as List<Object?>)
+                .map((item) => FanScoreLadderStep.fromJson(asJsonMap(item)))
+                .toList(growable: false),
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "tier_set_id": jsonValue(_tier_set_id),
+        "tier_set_name": jsonValue(_tier_set_name),
+        "scope": jsonValue(_scope),
+        "cohort_id": jsonValue(_cohort_id),
+        "cohort_name": jsonValue(_cohort_name),
+        "mode": jsonValue(_mode),
+        "key": jsonValue(_key),
+        "name": jsonValue(_name),
+        "order": jsonValue(_order),
+        "color": jsonValue(_color),
+        "metadata": jsonValue(_metadata),
+        "cutoff": jsonValue(_cutoff),
+        "score": jsonValue(_score),
+        "materialized": jsonValue(_materialized),
+        "updated_at": jsonValue(_updated_at),
+        "next": jsonValue(_next),
+        "progress": jsonValue(_progress),
+        "ladder": jsonValue(_ladder),
+      };
+}
+
+/// The `tier` block of a FanScore profile envelope.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreTierBlock implements JsonModel {
+  final JsonMap? _originalJson;
+  final List<FanScoreTierStanding>? _tiers;
+  List<FanScoreTierStanding> get tiers => _tiers as List<FanScoreTierStanding>;
+  final String? _top_tier;
+  String? get top_tier => _top_tier;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreTierBlock(
+      {required List<FanScoreTierStanding> tiers, required String? top_tier})
+      : _tiers = tiers,
+        _top_tier = top_tier,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreTierBlock.fromJson(JsonMap json)
+      : _tiers = json["tiers"] == null
+            ? null
+            : (json["tiers"] as List<Object?>)
+                .map((item) => FanScoreTierStanding.fromJson(asJsonMap(item)))
+                .toList(growable: false),
+        _top_tier =
+            json["top_tier"] == null ? null : json["top_tier"] as String,
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "tiers": jsonValue(_tiers),
+        "top_tier": jsonValue(_top_tier),
+      };
+}
+
+/// The fan's league in one cohort for the latest closed month.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreLeagueEntry implements JsonModel {
+  final JsonMap? _originalJson;
+  final String? _cohort_id;
+  String get cohort_id => _cohort_id as String;
+  final String? _cohort_name;
+  String get cohort_name => _cohort_name as String;
+  final String? _month;
+
+  /// Closed calendar month of the assignment (`YYYY-MM-DD`).
+  String get month => _month as String;
+  final num? _league_order;
+
+  /// 1 is the top league.
+  num get league_order => _league_order as num;
+  final String? _league_name;
+
+  /// Display name for this league, if configured.
+  String? get league_name => _league_name;
+  final LeagueZone? _zone;
+  LeagueZone get zone => _zone as LeagueZone;
+  final LeagueMovement? _moved;
+  LeagueMovement get moved => _moved as LeagueMovement;
+  final num? _monthly_percentile;
+  num get monthly_percentile => _monthly_percentile as num;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreLeagueEntry(
+      {required String cohort_id,
+      required String cohort_name,
+      required String month,
+      required num league_order,
+      required String? league_name,
+      required LeagueZone zone,
+      required LeagueMovement moved,
+      required num monthly_percentile})
+      : _cohort_id = cohort_id,
+        _cohort_name = cohort_name,
+        _month = month,
+        _league_order = league_order,
+        _league_name = league_name,
+        _zone = zone,
+        _moved = moved,
+        _monthly_percentile = monthly_percentile,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreLeagueEntry.fromJson(JsonMap json)
+      : _cohort_id =
+            json["cohort_id"] == null ? null : json["cohort_id"] as String,
+        _cohort_name =
+            json["cohort_name"] == null ? null : json["cohort_name"] as String,
+        _month = json["month"] == null ? null : json["month"] as String,
+        _league_order =
+            json["league_order"] == null ? null : json["league_order"] as num,
+        _league_name =
+            json["league_name"] == null ? null : json["league_name"] as String,
+        _zone = json["zone"] == null ? null : json["zone"] as LeagueZone,
+        _moved = json["moved"] == null ? null : json["moved"] as LeagueMovement,
+        _monthly_percentile = json["monthly_percentile"] == null
+            ? null
+            : json["monthly_percentile"] as num,
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "cohort_id": jsonValue(_cohort_id),
+        "cohort_name": jsonValue(_cohort_name),
+        "month": jsonValue(_month),
+        "league_order": jsonValue(_league_order),
+        "league_name": jsonValue(_league_name),
+        "zone": jsonValue(_zone),
+        "moved": jsonValue(_moved),
+        "monthly_percentile": jsonValue(_monthly_percentile),
+      };
+}
+
+/// The `league` block of a FanScore profile envelope.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreLeagueBlock implements JsonModel {
+  final JsonMap? _originalJson;
+  final List<FanScoreLeagueEntry>? _leagues;
+  List<FanScoreLeagueEntry> get leagues =>
+      _leagues as List<FanScoreLeagueEntry>;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreLeagueBlock({required List<FanScoreLeagueEntry> leagues})
+      : _leagues = leagues,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreLeagueBlock.fromJson(JsonMap json)
+      : _leagues = json["leagues"] == null
+            ? null
+            : (json["leagues"] as List<Object?>)
+                .map((item) => FanScoreLeagueEntry.fromJson(asJsonMap(item)))
+                .toList(growable: false),
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        "leagues": jsonValue(_leagues),
+      };
+}
+
+/// Typed `tier` and `league` blocks for the profile readers, e.g.
+/// `client.fanscoreProfiles.getMyProfile<FanScoreBadgeBlocks>()`. Each block
+/// is present only when the tenant's profile includes it, and `null` when
+/// enabled but unknown for this fan.
+///
+/// JSON-backed instances retain their input map for serialization.
+/// Required non-nullable getters cast stored values and can throw if a decoded
+/// field was missing or null; construction does not validate business rules.
+class FanScoreBadgeBlocks implements JsonModel {
+  final JsonMap? _originalJson;
+  final FanScoreTierBlock? _tier;
+  FanScoreTierBlock? get tier => _tier;
+  final FanScoreLeagueBlock? _league;
+  FanScoreLeagueBlock? get league => _league;
+
+  /// Creates a model from typed fields.
+  ///
+  /// Serialization omits null optional fields and includes required fields.
+  const FanScoreBadgeBlocks(
+      {FanScoreTierBlock? tier, FanScoreLeagueBlock? league})
+      : _tier = tier,
+        _league = league,
+        _originalJson = null;
+
+  /// Decodes typed fields from [json] and retains the same map for [toJson].
+  ///
+  /// Unknown keys and explicit nulls are preserved in that map. Present values
+  /// are decoded immediately and may throw on incompatible types. Missing or
+  /// null fields can fail later when read through a required non-nullable getter.
+  /// Replacing map entries does not re-decode fields; nested mutable values may
+  /// still be shared.
+  FanScoreBadgeBlocks.fromJson(JsonMap json)
+      : _tier = json["tier"] == null
+            ? null
+            : FanScoreTierBlock.fromJson(asJsonMap(json["tier"])),
+        _league = json["league"] == null
+            ? null
+            : FanScoreLeagueBlock.fromJson(asJsonMap(json["league"])),
+        _originalJson = json;
+
+  /// Returns the original input map for JSON-backed instances, without copying.
+  ///
+  /// Otherwise encodes typed fields, omitting null optional fields.
+  @override
+  JsonMap toJson() =>
+      _originalJson ??
+      {
+        if (_tier != null) "tier": jsonValue(_tier),
+        if (_league != null) "league": jsonValue(_league),
+      };
+}
+
 /// Web Push subscription info as returned by the browser Push API.
 ///
 /// JSON-backed instances retain their input map for serialization.

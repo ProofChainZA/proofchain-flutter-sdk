@@ -9,6 +9,7 @@ export 'src/credentials.dart';
 export 'src/dataviews.dart';
 export 'src/errors.dart';
 export 'src/fanpass_leaderboard.dart';
+export 'src/fanscore_tiers.dart';
 export 'src/http.dart' show ProofChainOptions, tenantApiUrl;
 export 'src/ingestion.dart';
 export 'src/json.dart' show JsonMap, JsonModel;
