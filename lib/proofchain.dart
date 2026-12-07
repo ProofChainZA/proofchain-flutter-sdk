@@ -9,6 +9,7 @@ export 'src/credentials.dart';
 export 'src/dataviews.dart';
 export 'src/errors.dart';
 export 'src/fanpass_leaderboard.dart';
+export 'src/fanscore_leagues.dart';
 export 'src/fanscore_profiles.dart';
 export 'src/fanscore_tiers.dart';
 export 'src/http.dart' show ProofChainOptions, tenantApiUrl;
