@@ -11,7 +11,7 @@ Flutter Web is not supported.
 
 ```yaml
 dependencies:
-  proofchain_sdk: ^0.2.1
+  proofchain_sdk: ^0.3.0
 ```
 
 Android apps need `android.permission.INTERNET` in `AndroidManifest.xml`.

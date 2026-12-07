@@ -1,6 +1,6 @@
 name: proofchain_sdk
 description: Flutter-compatible Dart client mirroring the ProofChain JavaScript SDK.
-version: 0.2.1
+version: 0.3.0
 homepage: https://proofchain.co.za
 repository: https://github.com/ProofChainZA/proofchain-flutter-sdk
 issue_tracker: https://github.com/ProofChainZA/proofchain-flutter-sdk/issues

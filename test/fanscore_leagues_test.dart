@@ -123,4 +123,54 @@ void main() {
     expect(settled.provisional, isFalse);
     expect(settled.placement_cutoff_score, isNull);
   });
+
+  test('getLadder decodes leagues top first with key and metadata', () async {
+    final requests = <Uri>[];
+    final api = await LocalApi.start((request) async {
+      requests.add(request.uri);
+      await respond(request, {
+        'cohort_id': 'c1',
+        'n_leagues': 2,
+        'promo_pct': 15,
+        'releg_pct': 15,
+        'leagues': [
+          {
+            'league_order': 1,
+            'key': 'superfans',
+            'name': 'Superfans',
+            'metadata': {'color': '#ffd700', 'tier': 1},
+          },
+          {
+            'league_order': 2,
+            'key': 'league-2',
+            'name': null,
+            'metadata': null,
+          },
+        ],
+      });
+    });
+    final sdk = ProofChain.forEndUser(
+        userToken: 'jwt_fan',
+        tenantId: 'tenant_slug',
+        baseUrl: api.url,
+        maxRetries: 0);
+    addTearDown(sdk.close);
+
+    final ladder = await sdk.fanscoreLeagues.getLadder('c/1');
+
+    expect(requests.single.path, '/fanscore/leagues/c%2F1/ladder');
+    expect(ladder.leagues.map((l) => l.key), ['superfans', 'league-2']);
+    expect(ladder.leagues.first.metadata, {'color': '#ffd700', 'tier': 1});
+    expect(ladder.leagues.last.name, isNull);
+    expect(ladder.leagues.last.metadata, isNull);
+
+    final standing = LeagueStandingResponse.fromJson({
+      ..._standing,
+      'league_key': 'champions',
+      'league_metadata': {'color': '#c0c0c0'},
+    });
+    expect(standing.league_key, 'champions');
+    expect(standing.league_metadata, {'color': '#c0c0c0'});
+    expect(LeagueStandingResponse.fromJson(_standing).league_metadata, isNull);
+  });
 }
