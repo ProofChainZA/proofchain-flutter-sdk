@@ -1,4 +1,11 @@
-## Unreleased
+## 0.2.0
+
+- Add `client.fanscoreTiers` (`listTiers`, `getTierSet`) for FanScore badge
+  ladders with a stable badge `key` and free-form `metadata`.
+- Add `FanScoreTierStanding`, `FanScoreNextTier`, `FanScoreLadderStep`,
+  `FanScoreTierBlock`, `FanScoreLeagueBlock` and `FanScoreBadgeBlocks` models
+  for the profile `tier`/`league` blocks: current badge, next badge, points
+  needed, progress and the full ladder as absolute score bands.
 
 - Add voucher (gift card) rewards: `reward_type` `'voucher'`,
   `RewardsClient.claimVoucher(earnedRewardId)` returning `ClaimVoucherResult`,
