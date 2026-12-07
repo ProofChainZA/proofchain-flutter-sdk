@@ -178,4 +178,59 @@ void main() {
     expect(blocks.league!.leagues.single.zone, 'promotion');
     expect(FanScoreBadgeBlocks.fromJson({}).tier, isNull);
   });
+
+  test('getMyBadges reads /fanscore/me with the profile slug', () async {
+    final requests = <Uri>[];
+    final api = await LocalApi.start((request) async {
+      requests.add(request.uri);
+      expect(request.headers.value('authorization'), 'Bearer jwt_fan');
+      await respond(request, {
+        'profile': {'slug': 'app'},
+        'tier': {
+          'top_tier': 'Fan',
+          'tiers': [
+            {
+              'tier_set_id': 'ts-1',
+              'scope': 'global',
+              'mode': 'percentile',
+              'key': 'fan',
+              'name': 'Fan',
+              'order': 1,
+              'materialized': true,
+              'cutoff': 409,
+              'score': 700,
+              'next': {
+                'key': 'superfan',
+                'name': 'Superfan',
+                'order': 2,
+                'min_score': 995.25,
+                'points_needed': 295.25
+              },
+              'progress': 0.5,
+              'ladder': <Object?>[],
+            }
+          ],
+        },
+      });
+    });
+    final sdk = ProofChain.forEndUser(
+        userToken: 'jwt_fan',
+        tenantId: 'tenant_slug',
+        baseUrl: api.url,
+        maxRetries: 0);
+    addTearDown(sdk.close);
+
+    final badges = await sdk.fanscoreProfiles.getMyBadges(profile: 'app');
+    final raw = await sdk.fanscoreProfiles.getMyProfile();
+
+    expect(requests.map((uri) => uri.path), everyElement('/fanscore/me'));
+    expect(requests[0].queryParameters, {'profile': 'app'});
+    expect(requests[1].queryParameters, isEmpty);
+    final current = badges.tier!.tiers.single;
+    expect(current.key, 'fan');
+    expect(current.next?.key, 'superfan');
+    expect(current.next?.points_needed, 295.25);
+    expect(badges.league, isNull);
+    expect(raw['profile'], {'slug': 'app'});
+  });
 }

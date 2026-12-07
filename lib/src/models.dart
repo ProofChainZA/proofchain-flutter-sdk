@@ -18184,8 +18184,8 @@ class FanScoreLeagueBlock implements JsonModel {
       };
 }
 
-/// Typed `tier` and `league` blocks for the profile readers, e.g.
-/// `client.fanscoreProfiles.getMyProfile<FanScoreBadgeBlocks>()`. Each block
+/// Typed `tier` and `league` blocks of a FanScore profile, e.g. from
+/// `client.fanscoreProfiles.getMyBadges()`. Each block
 /// is present only when the tenant's profile includes it, and `null` when
 /// enabled but unknown for this fan.
 ///

@@ -7,6 +7,7 @@ import 'cohorts.dart';
 import 'credentials.dart';
 import 'dataviews.dart';
 import 'fanpass_leaderboard.dart';
+import 'fanscore_profiles.dart';
 import 'fanscore_tiers.dart';
 import 'http.dart';
 import 'json.dart';
@@ -241,6 +242,8 @@ class ProofChain {
   late final CohortLeaderboardClient cohorts = CohortLeaderboardClient(_http);
   late final FanpassLeaderboardClient fanpassLeaderboard =
       FanpassLeaderboardClient(_http);
+  late final FanscoreProfilesClient fanscoreProfiles =
+      FanscoreProfilesClient(_http);
   late final FanscoreTiersClient fanscoreTiers = FanscoreTiersClient(_http);
   late final NotificationsClient notifications = NotificationsClient(_http);
   late final CredentialsClient credentials = CredentialsClient(_http);
