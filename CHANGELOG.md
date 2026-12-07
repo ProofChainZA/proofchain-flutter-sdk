@@ -1,5 +1,8 @@
 ## 0.2.0
 
+- Add `client.fanscoreProfiles` with `getMyProfile` (raw `GET /fanscore/me`
+  envelope) and `getMyBadges` (the fan's `tier`/`league` blocks decoded as
+  `FanScoreBadgeBlocks`).
 - Add `client.fanscoreTiers` (`listTiers`, `getTierSet`) for FanScore badge
   ladders with a stable badge `key` and free-form `metadata`.
 - Add `FanScoreTierStanding`, `FanScoreNextTier`, `FanScoreLadderStep`,
