@@ -1,5 +1,9 @@
 ## 0.2.0
 
+- Add `client.fanscoreLeagues.getMyStanding(cohortId, {around})` returning
+  `LeagueStandingResponse`: the fan's live rank in their league, projected
+  zone, places from promotion / above relegation, last month's result and
+  neighbours (`LeagueStandingRow`, `LeaguePreviousStanding`).
 - Add `client.fanscoreProfiles` with `getMyProfile` (raw `GET /fanscore/me`
   envelope) and `getMyBadges` (the fan's `tier`/`league` blocks decoded as
   `FanScoreBadgeBlocks`).
