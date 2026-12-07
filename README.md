@@ -55,8 +55,9 @@ subscriptions.
 final badges = await client.fanscoreProfiles.getMyBadges(profile: 'app');
 final tier = badges.tier?.tiers.firstOrNull;
 
-// The fan's live position in one cohort's league. `provisional` is true
-// until the fan's first month settles.
+// The fan's live position in one cohort's league. `provisional` is true while
+// the fan has not been placed in a league yet (placement happens when a month
+// they scored in settles).
 final standing = await client.fanscoreLeagues.getMyStanding(cohortId, around: 2);
 ```
 
