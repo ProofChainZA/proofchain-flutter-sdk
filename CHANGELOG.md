@@ -1,3 +1,10 @@
+## 0.2.1
+
+- `LeagueStandingResponse` gains `provisional` and `placement_cutoff_score`.
+  A fan who has scored but has not been placed in a league yet now gets a
+  provisional standing (the league they would be placed in if the month ended
+  now) instead of a 404.
+
 ## 0.2.0
 
 - Add `client.fanscoreLeagues.getMyStanding(cohortId, {around})` returning
