@@ -18069,6 +18069,14 @@ class FanScoreLeagueEntry implements JsonModel {
 
   /// Display name for this league, if configured.
   String? get league_name => _league_name;
+  final String? _league_key;
+
+  /// Stable league id; match league art and translations on this.
+  String? get league_key => _league_key;
+  final Map<String, Object?>? _league_metadata;
+
+  /// Admin-defined display data for this league.
+  Map<String, Object?>? get league_metadata => _league_metadata;
   final LeagueZone? _zone;
   LeagueZone get zone => _zone as LeagueZone;
   final LeagueMovement? _moved;
@@ -18085,6 +18093,8 @@ class FanScoreLeagueEntry implements JsonModel {
       required String month,
       required num league_order,
       required String? league_name,
+      String? league_key,
+      Map<String, Object?>? league_metadata,
       required LeagueZone zone,
       required LeagueMovement moved,
       required num monthly_percentile})
@@ -18093,6 +18103,8 @@ class FanScoreLeagueEntry implements JsonModel {
         _month = month,
         _league_order = league_order,
         _league_name = league_name,
+        _league_key = league_key,
+        _league_metadata = league_metadata,
         _zone = zone,
         _moved = moved,
         _monthly_percentile = monthly_percentile,
@@ -18115,6 +18127,11 @@ class FanScoreLeagueEntry implements JsonModel {
             json["league_order"] == null ? null : json["league_order"] as num,
         _league_name =
             json["league_name"] == null ? null : json["league_name"] as String,
+        _league_key =
+            json["league_key"] == null ? null : json["league_key"] as String,
+        _league_metadata = json["league_metadata"] == null
+            ? null
+            : asJsonMap(json["league_metadata"]),
         _zone = json["zone"] == null ? null : json["zone"] as LeagueZone,
         _moved = json["moved"] == null ? null : json["moved"] as LeagueMovement,
         _monthly_percentile = json["monthly_percentile"] == null
@@ -18134,6 +18151,9 @@ class FanScoreLeagueEntry implements JsonModel {
         "month": jsonValue(_month),
         "league_order": jsonValue(_league_order),
         "league_name": jsonValue(_league_name),
+        if (_league_key != null) "league_key": jsonValue(_league_key),
+        if (_league_metadata != null)
+          "league_metadata": jsonValue(_league_metadata),
         "zone": jsonValue(_zone),
         "moved": jsonValue(_moved),
         "monthly_percentile": jsonValue(_monthly_percentile),

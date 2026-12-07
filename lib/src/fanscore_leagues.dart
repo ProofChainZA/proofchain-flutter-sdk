@@ -28,6 +28,55 @@ class FanscoreLeaguesClient {
         }),
         LeagueStandingResponse.fromJson,
       );
+
+  /// A cohort's leagues, top first, with each league's stable `key`, display
+  /// `name` and `metadata` (`GET /fanscore/leagues/{cohortId}/ladder`) — for
+  /// drawing the league path. Works with end-user or API-key auth. Throws a
+  /// 404 `ProofChainError` when the cohort has no active league config.
+  Future<LeagueLadderResponse> getLadder(String cohortId) async => decodeModel(
+        await http.get('/fanscore/leagues/${encodeComponent(cohortId)}/ladder'),
+        LeagueLadderResponse.fromJson,
+      );
+}
+
+/// A cohort's leagues, top first.
+///
+/// Backed by the decoded JSON map; [toJson] returns it unchanged.
+class LeagueLadderResponse implements JsonModel {
+  final JsonMap _json;
+  LeagueLadderResponse.fromJson(JsonMap json) : _json = json;
+
+  String get cohort_id => _json['cohort_id'] as String;
+  int get n_leagues => _json['n_leagues'] as int;
+  int get promo_pct => _json['promo_pct'] as int;
+  int get releg_pct => _json['releg_pct'] as int;
+
+  /// Top league first.
+  List<LeagueLadderEntry> get leagues =>
+      decodeList(_json['leagues'], LeagueLadderEntry.fromJson);
+
+  @override
+  JsonMap toJson() => _json;
+}
+
+/// One league on a cohort's ladder.
+class LeagueLadderEntry implements JsonModel {
+  final JsonMap _json;
+  LeagueLadderEntry.fromJson(JsonMap json) : _json = json;
+
+  /// 1 is the top league.
+  int get league_order => _json['league_order'] as int;
+
+  /// Stable league id apps match art and translations on; survives renames.
+  String? get key => _json['key'] as String?;
+  String? get name => _json['name'] as String?;
+
+  /// Admin-defined display data; null when unset.
+  Map<String, Object?>? get metadata =>
+      _json['metadata'] == null ? null : asJsonMap(_json['metadata']);
+
+  @override
+  JsonMap toJson() => _json;
 }
 
 /// The caller's league table position for the month being competed.
@@ -61,6 +110,15 @@ class LeagueStandingResponse implements JsonModel {
   /// 1 is the top league; [n_leagues] is the bottom.
   int get league_order => _json['league_order'] as int;
   String? get league_name => _json['league_name'] as String?;
+
+  /// Stable league id; match league art and translations on this rather
+  /// than the name.
+  String? get league_key => _json['league_key'] as String?;
+
+  /// Admin-defined display data for the league; null when unset.
+  Map<String, Object?>? get league_metadata => _json['league_metadata'] == null
+      ? null
+      : asJsonMap(_json['league_metadata']);
 
   /// All fans in the league, including those who have not scored this month.
   int get league_size => _json['league_size'] as int;
@@ -133,6 +191,7 @@ class LeaguePreviousStanding implements JsonModel {
   /// League competed in that month; null if the fan was seeded as a newcomer.
   int? get league_order => _json['league_order'] as int?;
   String? get league_name => _json['league_name'] as String?;
+  String? get league_key => _json['league_key'] as String?;
 
   /// Final rank inside that league; null for newcomers.
   int? get rank => _json['rank'] as int?;

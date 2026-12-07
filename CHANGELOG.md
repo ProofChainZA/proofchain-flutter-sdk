@@ -1,3 +1,13 @@
+## 0.3.0
+
+- Add `client.fanscoreLeagues.getLadder(cohortId)` returning
+  `LeagueLadderResponse`: a cohort's leagues, top first, each with a stable
+  `key`, display `name` and admin-defined `metadata`.
+- `LeagueStandingResponse` gains `league_key` and `league_metadata`;
+  `LeaguePreviousStanding` gains `league_key`; the profile
+  `FanScoreLeagueEntry` gains `league_key` and `league_metadata`. Match
+  league art and translations on the key: it survives renames.
+
 ## 0.2.1
 
 - `LeagueStandingResponse` gains `provisional` and `placement_cutoff_score`.
