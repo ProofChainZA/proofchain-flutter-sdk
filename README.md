@@ -11,7 +11,7 @@ Flutter Web is not supported.
 
 ```yaml
 dependencies:
-  proofchain_sdk: ^0.1.0
+  proofchain_sdk: ^0.2.1
 ```
 
 Android apps need `android.permission.INTERNET` in `AndroidManifest.xml`.
@@ -47,6 +47,21 @@ Future<UserEventHistoryResponse> loadHistory(String jwt, String userId) async {
 
 Call `client.close()` when finished; keep a client alive for active
 subscriptions.
+
+### FanScore badges and leagues
+
+```dart
+// The fan's badge: stable key, next badge, points needed, progress, ladder.
+final badges = await client.fanscoreProfiles.getMyBadges(profile: 'app');
+final tier = badges.tier?.tiers.firstOrNull;
+
+// The fan's live position in one cohort's league. `provisional` is true
+// until the fan's first month settles.
+final standing = await client.fanscoreLeagues.getMyStanding(cohortId, around: 2);
+```
+
+Match badge art on `tier.key`, never the name. Badge score bands move over
+time in percentile mode, so read them on screen open rather than storing them.
 
 ## Documentation
 

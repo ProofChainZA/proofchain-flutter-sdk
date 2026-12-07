@@ -15,8 +15,10 @@ class FanscoreLeaguesClient {
   /// fans either side.
   ///
   /// [around] is the number of fans returned either side of the caller (0-10,
-  /// server default 2). Requires end-user auth; throws a 404 `ProofChainError`
-  /// until the fan has a league assignment.
+  /// server default 2). Requires end-user auth. A fan who has scored but has
+  /// not been placed in a league yet gets a [LeagueStandingResponse.provisional]
+  /// standing; throws a 404 `ProofChainError` when the fan has no league and
+  /// no score this month.
   Future<LeagueStandingResponse> getMyStanding(String cohortId,
           {int? around}) async =>
       decodeModel(
@@ -45,6 +47,17 @@ class LeagueStandingResponse implements JsonModel {
   String? get computed_at => _json['computed_at'] as String?;
   int get n_leagues => _json['n_leagues'] as int;
 
+  /// True for a fan who has scored but has not been placed in a league yet
+  /// (placement happens when the month settles). [league_order] is then the
+  /// league they would be placed in if the month ended now, [rank] is where
+  /// their score sits in that league's table, [zone] is always `safe`, and
+  /// the promotion/relegation fields, [rank_change] and [previous] are null.
+  bool get provisional => _json['provisional'] as bool? ?? false;
+
+  /// Provisional only: the score that would place the fan one league higher;
+  /// null in the top league.
+  num? get placement_cutoff_score => _json['placement_cutoff_score'] as num?;
+
   /// 1 is the top league; [n_leagues] is the bottom.
   int get league_order => _json['league_order'] as int;
   String? get league_name => _json['league_name'] as String?;
@@ -63,7 +76,7 @@ class LeagueStandingResponse implements JsonModel {
   int get relegation_zone_size => _json['relegation_zone_size'] as int;
 
   /// Places to climb into the promotion zone; 0 inside it, null in the top
-  /// league.
+  /// league or when [provisional].
   int? get places_from_promotion => _json['places_from_promotion'] as int?;
 
   /// Score of the lowest fan currently in the promotion zone.

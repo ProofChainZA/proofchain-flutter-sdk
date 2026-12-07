@@ -104,4 +104,23 @@ void main() {
     expect(standing.rank_change, isNull);
     expect(standing.places_from_promotion, isNull);
   });
+
+  test(
+      'provisional standing exposes the placement cutoff; settled defaults off',
+      () {
+    final provisional = LeagueStandingResponse.fromJson({
+      ..._standing,
+      'provisional': true,
+      'placement_cutoff_score': 96.0,
+      'places_from_promotion': null,
+      'previous': null,
+    });
+    expect(provisional.provisional, isTrue);
+    expect(provisional.placement_cutoff_score, 96.0);
+
+    // Responses from before the field existed decode as settled.
+    final settled = LeagueStandingResponse.fromJson(_standing);
+    expect(settled.provisional, isFalse);
+    expect(settled.placement_cutoff_score, isNull);
+  });
 }
